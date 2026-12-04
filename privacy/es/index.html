@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KinoHub: privacidad</title>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<main>
+<p class="lang"><a href="../">English</a><a href="../ru/">Русский</a><strong>Español</strong></p>
+<h1>Política de privacidad de KinoHub</h1>
+<p class="meta">Última actualización: 4 de diciembre de 2026</p>
+
+<p>KinoHub es una pantalla de inicio (launcher) para dispositivos Android TV. Nombre del paquete: <code>io.github.inandrei.kinohub</code>. KinoHub lo hace un único desarrollador independiente, así que «yo» aquí abajo es el desarrollador.</p>
+
+<div class="short">
+<p><strong>En pocas palabras.</strong> KinoHub no tiene anuncios, cuentas, analíticas ni rastreo. No tengo servidor y no recibo ningún dato tuyo. Lo que guarda la app se queda en tu dispositivo. Lo único que sale a internet es la consulta del tiempo, y solo si usas el widget Tiempo.</p>
+</div>
+
+<h2>Qué se queda en tu dispositivo</h2>
+<ul>
+<li>Tu pantalla de inicio: apps fijadas y ocultas, su orden, widgets y sus ajustes (incluido el lugar que elegiste para el tiempo).</li>
+<li>La última previsión del tiempo, para que el widget no la pida demasiadas veces.</li>
+<li>Un registro de errores, para saber qué falló si KinoHub se rompe. No contiene nombres de archivos, enlaces, nombres de redes Wi‑Fi, direcciones IP ni cuentas, y KinoHub nunca lo envía a ningún sitio.</li>
+<li>La clave con la que KinoHub se conecta a tu dispositivo al configurar la pantalla de inicio (ver abajo).</li>
+</ul>
+<p>Todo esto se borra cuando desinstalas KinoHub o borras sus datos en los ajustes de Android.</p>
+
+<h2>Qué sale a internet: el tiempo</h2>
+<p>KinoHub solo se conecta a internet para el widget Tiempo. Si no lo añades, KinoHub no envía nada a ningún sitio.</p>
+<ul>
+<li><strong>Previsión.</strong> KinoHub pide la previsión a <a href="https://api.met.no/">MET Norway</a> (el Instituto Meteorológico de Noruega). La consulta lleva el lugar redondeado a 0,1° (unos 10 km) y el nombre y la versión de KinoHub. Como cualquier web, MET Norway también ve tu dirección IP. Más información en la <a href="https://www.met.no/en/About-us/privacy">declaración de privacidad de MET Norway</a>.</li>
+<li><strong>Elegir el lugar.</strong> Tú decides cómo: permitir la ubicación o escribir una ciudad. Con la ubicación, Android le da a KinoHub la posición aproximada del dispositivo (servicios de ubicación de Google). El nombre de la ciudad se busca con el geocodificador integrado en Android, que gestiona Google. KinoHub le envía coordenadas ya redondeadas a 0,1°. Estas consultas se rigen por la <a href="https://policies.google.com/privacy?hl=es">Política de privacidad de Google</a>.</li>
+<li>KinoHub pide la ubicación solo mientras configuras el widget, nunca en segundo plano. La posición exacta no se guarda ni se envía a ningún sitio, solo la redondeada.</li>
+</ul>
+
+<h2>Configurar la pantalla de inicio</h2>
+<p>Para que KinoHub sea la pantalla de inicio principal, su asistente activa la depuración por red (ADB) en tu dispositivo y se conecta a ese mismo dispositivo en <code>127.0.0.1</code>. Esta conexión no sale del dispositivo: ni a internet ni a mí. El asistente muestra lo que hace en cada paso, y «Dejar como estaba» lo deshace todo.</p>
+
+<h2>Permisos</h2>
+<ul>
+<li><strong>Internet</strong>: el tiempo y la conexión al propio dispositivo durante la configuración.</li>
+<li><strong>Ubicación aproximada</strong>: solo para el tiempo y solo si tú lo eliges. Sin ella, simplemente escribes una ciudad.</li>
+<li><strong>Bluetooth</strong>: solo para el widget Bluetooth, para mostrar y conectar tus altavoces o auriculares. Los nombres de los dispositivos se ven en pantalla y se quedan en el dispositivo.</li>
+<li><strong>Vídeos y fotos</strong>: solo para los bloques Archivos y Galería, para mostrar y reproducir archivos de un pendrive o de la memoria del dispositivo. KinoHub solo los lee y nunca los sube a ningún sitio.</li>
+</ul>
+<p>Android te pregunta antes de dar a KinoHub acceso a la ubicación, al Bluetooth o a tus archivos, y puedes quitarlo en los ajustes de Android cuando quieras.</p>
+
+<h2>Google Play</h2>
+<p>Si instalaste KinoHub desde Google Play, Google puede recoger informes de fallos y estadísticas de uso de apps en tu dispositivo, si lo permitiste en los ajustes de Android, y mostrar un resumen a los desarrolladores. Eso lo hace Google según su <a href="https://policies.google.com/privacy?hl=es">Política de privacidad</a>, no KinoHub.</p>
+
+<h2>Menores</h2>
+<p>KinoHub no está pensado para niños y no recoge datos de nadie, tampoco de niños.</p>
+
+<h2>Cambios</h2>
+<p>Si esta política cambia, actualizaré esta página y la fecha de arriba. Todas las versiones anteriores son públicas en el <a href="https://github.com/apgesto/kinohub-public/commits/">historial de esta página en GitHub</a>.</p>
+
+<h2>Contacto</h2>
+<p>Dudas sobre privacidad, errores o ideas: abre un issue en <a href="https://github.com/apgesto/kinohub-feedback/issues">github.com/apgesto/kinohub-feedback</a>. Los issues son públicos, así que no pongas ahí datos personales.</p>
+
+<p>El texto principal de esta política es el inglés. Si las traducciones no coinciden, vale la versión en inglés.</p>
+
+<footer>KinoHub · <a href="../../">kinohub-public</a></footer>
+</main>
+</body>
+</html>

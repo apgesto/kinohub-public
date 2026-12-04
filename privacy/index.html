@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KinoHub privacy policy</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main>
+<p class="lang"><strong>English</strong><a href="ru/">Русский</a><a href="es/">Español</a></p>
+<h1>KinoHub privacy policy</h1>
+<p class="meta">Last updated: December 4, 2026</p>
+
+<p>KinoHub is a home screen (launcher) for Android TV boxes. Package name: <code>io.github.inandrei.kinohub</code>. KinoHub is made by one independent developer, so "I" below means the developer.</p>
+
+<div class="short">
+<p><strong>Short version.</strong> KinoHub has no ads, no accounts, no analytics and no tracking. I don't have a server, and I don't get any of your data. What the app saves stays on your box. The only thing that goes online is the weather forecast request, and only if you use the Weather widget.</p>
+</div>
+
+<h2>What stays on your box</h2>
+<ul>
+<li>Your home screen: pinned and hidden apps, their order, widgets and widget settings (including the place you picked for the weather).</li>
+<li>The last weather forecast, so the widget doesn't have to ask again too often.</li>
+<li>An error log, to figure out what went wrong if KinoHub breaks. It doesn't contain file names, links, Wi‑Fi network names, IP addresses or accounts, and KinoHub never sends it anywhere.</li>
+<li>The key KinoHub uses to connect to your box during home screen setup (see below).</li>
+</ul>
+<p>All of this is deleted when you uninstall KinoHub or clear its data in Android settings.</p>
+
+<h2>What goes over the internet: weather</h2>
+<p>KinoHub goes online only for the Weather widget. If you don't add it, KinoHub sends nothing anywhere.</p>
+<ul>
+<li><strong>Forecast.</strong> KinoHub asks <a href="https://api.met.no/">MET Norway</a> (the Norwegian Meteorological Institute) for the forecast. The request contains the place rounded to 0.1° (about 10 km) and KinoHub's name and version. Like any website, MET Norway also sees your IP address. See <a href="https://www.met.no/en/About-us/privacy">MET Norway's privacy statement</a>.</li>
+<li><strong>Picking the place.</strong> You choose how: allow location, or type a city. With location, Android tells KinoHub the approximate position of the box (Google location services). The city name is looked up with Android's built-in geocoder, which is run by Google. KinoHub sends it coordinates that are already rounded to 0.1°. These requests are covered by the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</li>
+<li>KinoHub asks for the location only while you set up the widget, never in the background. The exact position isn't saved or sent anywhere, only the rounded one.</li>
+</ul>
+
+<h2>Home screen setup</h2>
+<p>To make KinoHub the main home screen, its setup wizard turns on network debugging (ADB) on your box and connects to the same box at <code>127.0.0.1</code>. This connection stays inside the box and doesn't go to the internet or to me. The wizard shows what it does at each step, and "Put it back" undoes all of it.</p>
+
+<h2>Permissions</h2>
+<ul>
+<li><strong>Internet</strong>: weather, and the connection to the box itself during setup.</li>
+<li><strong>Approximate location</strong>: only for weather, and only if you choose it. Without it, you just type a city.</li>
+<li><strong>Bluetooth</strong>: only for the Bluetooth widget, to show and connect your speakers or headphones. Device names are shown on screen and stay on the box.</li>
+<li><strong>Videos and photos</strong>: only for the Files and Gallery blocks, to show and play media from a USB stick or the box storage. KinoHub only reads them and never uploads them.</li>
+</ul>
+<p>Android asks you before giving KinoHub location, Bluetooth or media access, and you can turn them off in Android settings at any time.</p>
+
+<h2>Google Play</h2>
+<p>If you installed KinoHub from Google Play, Google may collect crash reports and app usage statistics on your device, if you allowed that in Android settings, and show them to developers in summary form. That's done by Google under the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>, not by KinoHub.</p>
+
+<h2>Children</h2>
+<p>KinoHub isn't made for children and doesn't collect data from anyone, children included.</p>
+
+<h2>Changes</h2>
+<p>If this policy changes, I'll update this page and the date at the top. All past versions are public in the <a href="https://github.com/apgesto/kinohub-public/commits/">history of this page on GitHub</a>.</p>
+
+<h2>Contact</h2>
+<p>Questions about privacy, bugs or ideas: open an issue at <a href="https://github.com/apgesto/kinohub-feedback/issues">github.com/apgesto/kinohub-feedback</a>. Issues are public, so please don't post personal information there.</p>
+
+<footer>KinoHub · <a href="../">kinohub-public</a></footer>
+</main>
+</body>
+</html>
