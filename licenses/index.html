@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KinoHub open-source licenses</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main>
+<h1>KinoHub open-source licenses</h1>
+<p class="meta">Last updated: December 11, 2026</p>
+
+<div class="short">
+<p lang="ru"><strong>Русский.</strong> В KinoHub есть открытый код. Ниже — компоненты, их лицензии и как пересобрать FFmpeg.</p>
+<p lang="es"><strong>Español.</strong> KinoHub usa código abierto. Abajo: componentes, licencias y cómo recompilar FFmpeg.</p>
+</div>
+
+<p>KinoHub is a home screen for Android TV / Google TV boxes. It contains the open-source components below. The FFmpeg notice with the full LGPL text and the font licenses are also inside the app package (<code>assets/licenses/</code>).</p>
+
+<h2>FFmpeg — LGPL 2.1 or later</h2>
+<p>KinoHub plays DTS, TrueHD, AC-3 and E-AC-3 sound with the FFmpeg audio decoders when the TV or sound system cannot take the sound as is.</p>
+<ul>
+<li>FFmpeg <strong>n6.0.1</strong>, commit <code>c41ff724ede7da657762d61097e26fac296c53bf</code>: <a href="https://github.com/FFmpeg/FFmpeg/tree/c41ff724ede7da657762d61097e26fac296c53bf">source</a>.</li>
+<li>Built without <code>--enable-gpl</code> and <code>--enable-nonfree</code>, with only these decoders: <code>ac3 eac3 dca mlp truehd</code>. ABI <code>armeabi-v7a</code> and <code>arm64-v8a</code>, Android NDK 28.2.13676358, API level 23.</li>
+<li>FFmpeg is linked statically into <code>libffmpegJNI.so</code> together with the JNI wrapper of AndroidX Media3 <code>decoder_ffmpeg</code> <strong>1.11.1</strong> (Apache-2.0), commit <code>8c6678b657ede1e7883fc164ef73ed483c7796c3</code>: <a href="https://github.com/androidx/media/tree/8c6678b657ede1e7883fc164ef73ed483c7796c3/libraries/decoder_ffmpeg">source</a>.</li>
+<li>License text: <a href="https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html">GNU LGPL 2.1</a>.</li>
+</ul>
+
+<h2>How to rebuild libffmpegJNI.so</h2>
+<p><a href="build.sh">build.sh</a> is the script that built the library shipped in KinoHub. It fetches the exact sources above, checks their commits, builds FFmpeg with the Media3 script <code>build_ffmpeg.sh</code> and then the Media3 module.</p>
+<p>Requirements: Linux x86-64, git, Python 3, JDK 21 (<code>JAVA_HOME</code>), Android SDK (<code>ANDROID_HOME</code>) with NDK 28.2.13676358 and CMake 3.31.6. Comments and messages in the script are in Russian.</p>
+<p>The script expects to sit at <code>tools/ffmpeg/</code> inside a project folder and writes its results into that folder:</p>
+<pre><code>mkdir -p kinohub/tools/ffmpeg
+cp build.sh kinohub/tools/ffmpeg/
+bash kinohub/tools/ffmpeg/build.sh</code></pre>
+<p>Sources and the build go to <code>~/.cache/kinohub-ffmpeg</code>. The result is an AAR in <code>kinohub/android/third_party/maven/…/media3-decoder-ffmpeg/1.11.1-ffmpeg6.0.1/</code>; the library is <code>jni/&lt;abi&gt;/libffmpegJNI.so</code> inside it. To use a changed FFmpeg, edit its source in the cache folder, run the script again, and put your <code>libffmpegJNI.so</code> into the KinoHub APK as <code>lib/&lt;abi&gt;/libffmpegJNI.so</code>. The APK then has to be signed with your own key.</p>
+
+<h2>Other components</h2>
+<ul>
+<li>AndroidX (Media3, Compose, Activity, TV Material and others), Kotlin and kotlinx libraries — <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>.</li>
+<li>Fonts Golos Text and Unbounded — <a href="https://openfontlicense.org">SIL Open Font License 1.1</a>.</li>
+</ul>
+
+<footer>Questions: <a href="https://github.com/apgesto/kinohub-public/issues">Issues of this repository</a>.</footer>
+</main>
+</body>
+</html>
