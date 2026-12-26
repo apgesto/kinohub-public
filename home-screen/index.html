@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KinoHub as the home screen</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main>
+<p class="lang"><strong>English</strong><a href="ru/">Русский</a><a href="es/">Español</a></p>
+<h1>KinoHub as the home screen</h1>
+
+<p>KinoHub can open when you press Home, instead of the stock Google TV screen with its ads. Nothing gets uninstalled: Google TV is only turned off, and you can bring it back.</p>
+<h2>How to turn it on</h2>
+<ol>
+<li>Open KinoHub. It will ask "Make KinoHub the home screen?". If it doesn't: in the Apps row open the <strong>"Setup"</strong> tile (the one with a colored stripe on top), then "Make it the home screen".</li>
+<li>The wizard walks you through the steps and shows what to press:<ul>
+<li><strong>Developer mode.</strong> "About" → press the build number 7 times. If developer mode is already on, the wizard skips this step.</li>
+<li><strong>Debugging.</strong> "Developer options" → "ADB debugging". On Xiaomi boxes you sometimes need to restart after turning it on. The wizard tells you; after the restart open KinoHub and the wizard carries on.</li>
+<li><strong>Permission.</strong> A system window "Allow USB debugging?" appears. Compare the fingerprint in that window with "KinoHub fingerprint" on the top line of the wizard. If they match, tick "Always allow" and press "Allow". If they don't, press "Cancel": it isn't KinoHub.</li>
+<li><strong>The switch.</strong> In a couple of seconds KinoHub does three things: becomes the home screen, turns off Google's setup helper app and turns off "Google TV". Then it turns debugging off.</li>
+</ul>
+</li>
+<li>Press Home. KinoHub opens.</li>
+</ol>
+<p>Why debugging: an app can't turn the stock screen off by itself, only a computer can, through debugging. KinoHub connects to the box the same way a computer would, and turns debugging off when it's done.</p>
+<h2>How to put it back</h2>
+<ul>
+<li><strong>On the box:</strong> "Setup" tile → "Put it back". The wizard shows what it will do; after a second "Put it back" it asks you to turn debugging on (if it's off), puts everything back and turns debugging off.</li>
+<li><strong>If KinoHub keeps crashing:</strong> it opens in safe mode, which also has "Put it back".</li>
+<li>
+<p><strong>From a computer (debugging must be on):</strong> <code>adb connect &lt;box IP&gt;:5555</code>, then</p>
+<pre><code>adb shell pm enable com.google.android.apps.tv.launcherx
+adb shell pm enable com.google.android.tungsten.setupwraith
+</code></pre>
+<p>Order matters: Google TV first, then the setup helper.</p>
+</li>
+</ul>
+<h2>Before uninstalling KinoHub</h2>
+<p>Press "Put it back" first. If you uninstall KinoHub while it's the home screen, you get a black screen afterwards.</p>
+<h2>If the screen is black</h2>
+<p>This happens if KinoHub was uninstalled or turned off without bringing Google TV back. The remote's buttons can't get you out, but voice works:</p>
+<ol>
+<li>Press the voice assistant button and say "Open settings".</li>
+<li>Apps → all apps. Turned-off apps are listed together in their own group, <strong>above</strong> the system apps heading. They don't show up in the A–Z list.</li>
+<li>First open <strong>"Google TV"</strong> → "Enable". Press Home: the usual Google TV screen should open.</li>
+<li>Then turn on Google's setup helper app the same way.</li>
+</ol>
+<p>Don't turn on the setup helper while "Google TV" is still off: the box gets stuck restarting it and the remote stops working. Then only a computer can fix it (commands above), and only if debugging is on.</p>
+<h2>Good to know</h2>
+<ul>
+<li>If Google TV takes its screen back after an update, KinoHub offers to switch back once.</li>
+<li>Long-pressing Home used to open Google TV's notification panel. Without Google TV it's gone. KinoHub has its own quick panel with sound, volume, network and settings: at the start of the ribbon, press Home again.</li>
+<li>Pressing Home inside KinoHub closes menus and screens on top and takes you back to the start of the ribbon.</li>
+</ul>
+
+<p>Something doesn't match your box, or it didn't work? <a href="https://github.com/apgesto/kinohub-public/issues">Tell me</a>: the box model, Android version and the step. Issues are public, so please don't post personal details.</p>
+
+<footer>KinoHub · <a href="../">kinohub-public</a></footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KinoHub como pantalla de inicio</title>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<main>
+<p class="lang"><a href="../">English</a><a href="../ru/">Русский</a><strong>Español</strong></p>
+<h1>KinoHub como pantalla de inicio</h1>
+
+<p>KinoHub puede abrirse al pulsar Inicio en lugar de la pantalla de Google TV, que tiene anuncios. No se desinstala nada: Google TV solo se desactiva y se puede recuperar.</p>
+<h2>Cómo activarlo</h2>
+<ol>
+<li>Abre KinoHub. Te preguntará «¿Poner KinoHub como pantalla de inicio?». Si no lo hace: en el bloque «Aplicaciones» abre el mosaico <strong>«Instalación»</strong> (el que tiene una franja de color arriba) y luego «Poner como pantalla de inicio».</li>
+<li>El asistente te guía paso a paso y muestra qué pulsar:<ul>
+<li><strong>Modo desarrollador.</strong> «Información» → pulsa 7 veces el número de compilación. Si ya está activado, el asistente se salta este paso.</li>
+<li><strong>Depuración.</strong> «Opciones para desarrolladores» → «ADB debugging». En Xiaomi a veces hay que reiniciar después de activarla. El asistente te avisa; tras reiniciar abre KinoHub y el asistente sigue.</li>
+<li><strong>Permiso.</strong> Aparece la ventana del sistema «¿Permitir depuración USB?». Compara la huella de la ventana con la «Huella de KinoHub» de la línea superior del asistente. Si coinciden, marca «Permitir siempre» y pulsa «Permitir». Si no coinciden, pulsa «Cancelar»: no es KinoHub.</li>
+<li><strong>El cambio.</strong> En un par de segundos KinoHub hace tres cosas: se pone como pantalla de inicio, desactiva la app de configuración de Google y desactiva «Google TV». Después desactiva la depuración.</li>
+</ul>
+</li>
+<li>Pulsa Inicio. Se abre KinoHub.</li>
+</ol>
+<p>Por qué la depuración: una app no puede desactivar la pantalla de serie por sí sola, solo un ordenador puede, mediante la depuración. KinoHub se conecta al aparato igual que lo haría un ordenador y al terminar desactiva la depuración.</p>
+<h2>Cómo dejarlo como estaba</h2>
+<ul>
+<li><strong>En el aparato:</strong> mosaico «Instalación» → «Dejar como estaba». El asistente te muestra lo que va a hacer; tras un segundo «Dejar como estaba» te pide activar la depuración (si está desactivada), lo deja todo como estaba y la desactiva.</li>
+<li><strong>Si KinoHub se cierra solo:</strong> se abre en modo seguro, que también tiene «Dejar como estaba».</li>
+<li>
+<p><strong>Desde un ordenador (la depuración debe estar activada):</strong> <code>adb connect &lt;IP del aparato&gt;:5555</code> y luego</p>
+<pre><code>adb shell pm enable com.google.android.apps.tv.launcherx
+adb shell pm enable com.google.android.tungsten.setupwraith
+</code></pre>
+<p>El orden importa: primero Google TV y después la app de configuración.</p>
+</li>
+</ul>
+<h2>Antes de desinstalar KinoHub</h2>
+<p>Pulsa primero «Dejar como estaba». Si desinstalas KinoHub mientras es la pantalla de inicio, después verás una pantalla negra.</p>
+<h2>Si la pantalla está negra</h2>
+<p>Pasa si KinoHub se desinstaló o desactivó sin recuperar Google TV. Con los botones del mando no se sale, pero la voz funciona:</p>
+<ol>
+<li>Pulsa el botón del asistente de voz y di «Abre ajustes».</li>
+<li>Aplicaciones → todas las apps. Las apps desactivadas aparecen juntas en su propio grupo, <strong>encima</strong> del título de apps del sistema. En la lista alfabética no salen.</li>
+<li>Primero abre <strong>«Google TV»</strong> → «Activar». Pulsa Inicio: debería abrirse la pantalla normal de Google TV.</li>
+<li>Después activa igual la app de configuración de Google.</li>
+</ol>
+<p>No actives la app de configuración mientras «Google TV» siga desactivado: el aparato se queda reiniciándola sin parar y el mando deja de responder. Entonces solo lo arregla un ordenador (comandos de arriba), y solo si la depuración está activada.</p>
+<h2>Conviene saber</h2>
+<ul>
+<li>Si Google TV recupera su pantalla tras una actualización, KinoHub te ofrece una vez volver a cambiarla.</li>
+<li>Mantener pulsado Inicio abría el panel de notificaciones de Google TV. Sin Google TV ya no existe. KinoHub tiene su propio panel rápido con sonido, volumen, red y ajustes: al principio de la cinta, vuelve a pulsar Inicio.</li>
+<li>Pulsar Inicio dentro de KinoHub cierra menús y pantallas abiertas y te lleva al principio.</li>
+</ul>
+
+<p>¿En tu aparato algo se llama de otra forma o no ha funcionado? <a href="https://github.com/apgesto/kinohub-public/issues">Cuéntamelo</a>: modelo, versión de Android y el paso. Los issues son públicos, así que no pongas datos personales.</p>
+
+<footer>KinoHub · <a href="../../">kinohub-public</a></footer>
+</main>
+</body>
+</html>
